@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Act pro firmy | openeurope.ai</title>
+<meta name="description" content="Co z evropského zákona o umělé inteligenci už platí, co vaši firmu teprve čeká a co udělat hned. Srozumitelně, s termíny a odkazy na zdroje.">
+<link rel="icon" href="znak.svg">
+<style>
+:root{color-scheme:light;--ink:#14211C;--mut:#4C5B54;--g:#0B5D46;--g2:#E3EFE9;--am:#E8A317;--am2:#FBF0D6;--amt:#7A5200;--red:#B3261E;--red2:#FBE6E4;--line:#D5DED9;--paper:#fff;--soft:#F3F6F4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3{line-height:1.15;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(38px,6vw,68px);font-weight:750;line-height:1.04;letter-spacing:-.03em}
+h2{font-size:clamp(28px,3.8vw,42px);font-weight:720}
+h3{font-size:21px;font-weight:680}
+a{color:var(--g)}
+:focus-visible{outline:3px solid var(--am);outline-offset:3px;border-radius:3px}
+.w{max-width:1120px;margin:0 auto;padding-inline:20px}
+.sec{padding-block:clamp(48px,7vw,84px)}
+.soft{background:var(--soft)}
+.lead{font-size:20px;color:var(--mut);max-width:36em;margin-top:16px}
+.sm{font-size:15px;color:var(--mut)}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:9}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+header .w{display:flex;align-items:center;gap:6px 22px;min-height:66px;flex-wrap:wrap}
+.lo{display:flex;align-items:center;gap:9px;font-weight:720;font-size:20px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-size:16px;padding:10px}
+nav a:hover{color:var(--g);text-decoration:underline}
+select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--mut);border-radius:6px;background:#fff;color:var(--ink);max-width:180px}
+@media(max-width:860px){header{position:static}html{scroll-padding-top:12px}header .w{padding-block:10px}nav{order:3;width:100%;margin:0 -10px}.lj{margin-left:auto}}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:10px 24px;margin-top:28px;background:var(--g);color:#fff;font-weight:650;text-decoration:none;border-radius:6px}
+.btn:hover{background:#084735}
+.st{display:grid;gap:14px}
+.st>div{padding:22px 24px;border-radius:10px}
+.st .a{background:var(--g);color:#fff}.st .b{background:var(--am2)}
+.st ul,.ro ul{padding-left:20px;margin-top:10px}.st li+li,.ro li+li{margin-top:7px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:30px;align-items:start}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr);gap:28px}}
+.q{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line);cursor:pointer;line-height:1.4}
+.q:hover{color:var(--g)}
+.q input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--g)}
+.res{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px}
+@media(min-width:861px){.res{position:sticky;top:86px}}
+.r{padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}
+.r small{font-size:15px;color:var(--mut)}
+.t{display:inline-block;font-size:15px;font-weight:650;line-height:1.3;padding:3px 9px;border-radius:5px;margin-bottom:5px}
+.t.zakaz{background:var(--red2);color:var(--red)}.t.ted{background:var(--g2);color:var(--g)}.t.pozdeji{background:var(--am2);color:var(--amt)}.t.tip{background:#ECEFED;color:var(--ink)}
+.tl{list-style:none;padding:0;margin-top:34px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.tl li{border-top:4px solid var(--g);padding:20px 16px 0 0;position:relative}
+.tl li::before{content:"";position:absolute;top:-11px;left:0;width:18px;height:18px;border-radius:50%;background:var(--g);border:4px solid var(--paper);box-sizing:content-box;margin:-4px 0 0 -4px}
+.tl li.n{border-top-color:var(--am)}.tl li.n::before{background:var(--am)}
+.tl b{display:block;font-variant-numeric:tabular-nums}.tl h3{font-size:18px;margin:4px 0 6px}.tl p{font-size:16px;line-height:1.5;color:var(--mut)}
+.tl em{display:inline-block;font-style:normal;font-size:15px;font-weight:650;background:var(--ink);color:#fff;border-radius:5px;padding:2px 9px;margin-top:10px}
+@media(max-width:960px){.tl{grid-template-columns:minmax(0,1fr);margin-left:8px}.tl li{border-top:0;border-left:4px solid var(--g);padding:0 0 26px 24px}.tl li.n{border-left-color:var(--am)}.tl li::before{top:0;left:-11px;margin:0 0 0 -4px}}
+.ri{margin-top:30px;display:grid;gap:8px}
+.ri div{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:6px 28px;padding:18px 24px;border-radius:8px;align-items:baseline}
+.r1{background:var(--red);color:#fff}.r2{background:var(--am);color:#1F1500;margin-right:6%}.r3{background:#BFDCCF;margin-right:12%}.r4{background:#fff;border:1px solid var(--line);margin-right:18%}
+@media(max-width:700px){.ri div{grid-template-columns:minmax(0,1fr);margin-right:0}}
+.ro>div{border-top:4px solid var(--g);padding-top:18px}.ro>div:last-child{border-color:var(--ink)}
+.note{margin-top:30px;background:var(--am2);border-radius:8px;padding:18px 22px}
+.ks{padding:0;list-style:none;margin-top:26px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 36px}
+.ks small{display:block;font-size:16px;color:var(--mut)}
+.ks input:checked+span b{text-decoration:line-through;color:var(--mut)}
+.fi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px 36px;margin:28px 0}
+.fi b{display:block;font-size:24px;line-height:1.2;letter-spacing:-.01em}
+.bot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.bot header{position:static;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 18px}
+.ch{padding:18px;display:grid;gap:12px;min-height:250px;align-content:start}
+.m{padding:12px 16px;border-radius:14px;max-width:88%;font-size:17px;line-height:1.5}
+.m.ai{background:var(--soft);border-bottom-left-radius:3px;justify-self:start}.m.me{background:var(--g);color:#fff;border-bottom-right-radius:3px;justify-self:end}
+.op{padding:0 18px 16px;display:grid;gap:8px}
+.op button{font:inherit;font-size:16px;line-height:1.35;text-align:left;min-height:46px;padding:9px 14px;border:1px solid var(--g);background:#fff;color:var(--g);border-radius:8px;cursor:pointer}
+.op button:hover{background:var(--g2)}
+.in{display:flex;gap:8px;padding:14px 18px;border-top:1px solid var(--line);background:var(--soft)}
+.in input{flex:1;font:inherit;font-size:16px;min-height:46px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.in button{font:inherit;font-size:16px;padding:6px 16px;border:0;border-radius:6px;background:#D9E0DC;color:var(--mut)}
+.src{margin-top:16px;padding-left:20px;columns:2;column-gap:36px}.src li{break-inside:avoid;margin-bottom:6px}
+@media(max-width:700px){.src{columns:1}}
+footer{border-top:1px solid var(--line);padding:28px 0 40px}footer p{max-width:62em}footer p+p{margin-top:8px}
+</style>
+</head>
+<body>
+<div id="app"><noscript><p class="w sec">Pro zobrazení stránky zapněte JavaScript. Please enable JavaScript.</p></noscript></div>
+<script>
+{
+// Novy jazyk: pridejte texty/XX.json, kod XX do "hotove" v jazyky.json a cestu do soubory.json.
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pam={c:k=>{try{return localStorage.getItem(k)}catch(_){return null}},u:(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}}};
+const J=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(f);return r.json()});
+let Z,L;
+const prohlizec=()=>(navigator.languages||[navigator.language||'']).map(x=>x.slice(0,2).toLowerCase());
+const zeme=async()=>{const a=new AbortController,t=setTimeout(()=>a.abort(),1500);try{return(await(await fetch('https://api.country.is/',{signal:a.signal})).json()).country}catch(_){return null}finally{clearTimeout(t)}};
+// Poradi: odkaz ?lang=, vlastni volba, zeme podle IP, jazyk prohlizece, anglictina.
+const vyber=async()=>{const ok=x=>Z.hotove.includes(x),u=new URLSearchParams(location.search).get('lang');if(ok(u))return u;const s=pam.c('jazyk');if(ok(s))return s;
+ const z=Z.zeme[await zeme()]||[],p=prohlizec();return p.find(x=>z.includes(x)&&ok(x))||z.find(ok)||(z.length?'en':p.find(ok)||'en')};
+const kresli=()=>{const t=L,c=t.check;document.documentElement.lang=t.lang;document.title=t.title;document.querySelector('meta[name=description]').content=t.desc;
+document.getElementById('app').innerHTML=`<a class="skip" href="#obsah">${e(t.skip)}</a>
+<header><div class="w"><a class="lo" href="#obsah"><img src="znak.svg" width="30" height="30" alt="">openeurope.ai</a>
+<nav aria-label="Menu">${t.menu.map(([a,b])=>`<a href="#${a}">${e(b)}</a>`).join('')}</nav>
+<label class="lj"><span class="skip">${e(t.langLabel)}</span><select id="jz" aria-label="${e(t.langLabel)}">${Object.entries(Z.nazvy).sort((a,b)=>Z.hotove.includes(b[0])-Z.hotove.includes(a[0])||a[1].localeCompare(b[1])).map(([k,n])=>`<option value="${k}" lang="${k}"${k===t.lang?' selected':''}${Z.hotove.includes(k)?'':' disabled'}>${e(n)}${Z.hotove.includes(k)?'':' ('+e(t.soon)+')'}</option>`).join('')}</select></label></div></header>
+<main id="obsah">
+<section class="w sec hero"><div><h1>${e(t.h1)}</h1><p class="lead">${e(t.lead)}</p><a class="btn" href="#kontrola">${e(t.cta)}</a><p class="sm" style="margin-top:14px">${e(t.updated)}</p></div>
+<div class="st"><div class="a"><h2 style="font-size:23px">${e(t.now.t)}</h2><ul>${t.now.l.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div><div class="b"><h2 style="font-size:23px">${e(t.later.t)}</h2><ul>${t.later.l.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div></div></section>
+<section class="soft" id="kontrola"><div class="w sec"><h2>${e(c.h)}</h2><p class="lead">${e(c.p)}</p><div class="two"><div>${c.q.map(([q],i)=>`<label class="q"><input type="checkbox" data-q="${i}"><span>${e(q)}</span></label>`).join('')}</div><div class="res" aria-live="polite"><h3>${e(c.rh)}</h3><div id="vy"></div></div></div></div></section>
+<section class="w sec" id="terminy"><h2>${e(t.time.h)}</h2><p class="lead">${e(t.time.p)}</p><ol class="tl">${t.time.l.map(([d,a,h,p],i,A)=>`<li class="${a==='1'?'':'n'}"><b>${e(d)}</b><h3>${e(h)}</h3><p>${e(p)}</p>${a==='1'&&A[i+1]?.[1]==='0'?`<em>${e(t.time.today)}</em>`:''}</li>`).join('')}</ol></section>
+<section class="soft"><div class="w sec"><h2>${e(t.risk.h)}</h2><p class="lead">${e(t.risk.p)}</p><div class="ri">${t.risk.l.map(([k,h,p])=>`<div class="${k}"><h3>${e(h)}</h3><p>${e(p)}</p></div>`).join('')}</div></div></section>
+<section class="w sec" id="povinnosti"><h2>${e(t.roles.h)}</h2><div class="two ro">${t.roles.l.map(r=>`<div><h3>${e(r.t)}</h3><p class="sm" style="margin-top:4px">${e(r.s)}</p><ul>${r.l.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div>`).join('')}</div><p class="note">${e(t.roles.note)}</p></section>
+<section class="soft" id="kroky"><div class="w sec"><h2>${e(t.steps.h)}</h2><p class="lead">${e(t.steps.p)}</p><ol class="ks">${t.steps.l.map(([a,b],i)=>`<li><label class="q"><input type="checkbox" data-k="${i}"><span><b>${i+1}. ${e(a)}</b><small>${e(b)}</small></span></label></li>`).join('')}</ol></div></section>
+<section class="w sec"><h2>${e(t.fines.h)}</h2><p class="lead">${e(t.fines.p)}</p><div class="fi">${t.fines.l.map(([a,b])=>`<div><b>${e(a)}</b>${e(b)}</div>`).join('')}</div><p><strong>${e(t.fines.sme)}</strong></p>
+<h2 style="margin-top:64px">${e(t.cz.h)}</h2>${t.cz.p.map(x=>`<p style="margin-top:14px;max-width:42em">${e(x)}</p>`).join('')}</section>
+<section class="soft" id="asistent"><div class="w sec two" style="margin-top:0"><div><h2>${e(t.bot.h)}</h2><p class="lead">${e(t.bot.p)}</p></div>
+<div class="bot"><header><b>openeurope.ai</b><span class="t pozdeji" style="margin:0">${e(t.bot.badge)}</span></header><div class="ch" aria-live="polite"><p class="m ai">${e(t.bot.hello)}</p></div><div class="op">${t.bot.q.map(([q],i)=>`<button type="button" data-b="${i}">${e(q)}</button>`).join('')}</div><div class="in"><input disabled placeholder="${e(t.bot.ph)}" aria-label="${e(t.bot.ph)}"><button type="button" disabled>${e(t.bot.send)}</button></div></div></div></section>
+<section class="w sec" style="padding-bottom:40px"><h2 style="font-size:26px">${e(t.src.h)}</h2><ul class="src">${t.src.l.map(([n,u])=>`<li><a href="${e(u)}" target="_blank" rel="noopener">${e(n)}</a></li>`).join('')}</ul></section></main>
+<footer><div class="w sm">${t.foot.map(x=>`<p>${e(x)}</p>`).join('')}<p><a href="https://czechrepublic.ai">czechrepublic.ai</a></p></div></footer>`;
+const vy=()=>{const o=[...document.querySelectorAll('[data-q]:checked')].flatMap(x=>c.q[x.dataset.q][1]),r=['zakaz','ted','pozdeji','tip'];document.getElementById('vy').innerHTML=o.length?o.sort((a,b)=>r.indexOf(a[0])-r.indexOf(b[0])).map(([k,p,z])=>`<div class="r"><span class="t ${k}">${e(c.s[k])}</span><p>${e(p)}${z?` <small>(${e(z)})</small>`:''}</p></div>`).join(''):`<p class="sm" style="margin-top:12px;font-size:17px">${e(c.none)}</p>`};
+document.querySelectorAll('[data-q]').forEach(x=>x.onchange=vy);vy();
+const K=(pam.c('kroky')||'').split(',');document.querySelectorAll('[data-k]').forEach(x=>{x.checked=K.includes(x.dataset.k);x.onchange=()=>pam.u('kroky',[...document.querySelectorAll('[data-k]:checked')].map(y=>y.dataset.k).join(','))});
+document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const [q,o]=t.bot.q[b.dataset.b],h=document.querySelector('.ch');h.insertAdjacentHTML('beforeend',`<p class="m me">${e(q)}</p><p class="m ai">${e(o)}</p>`);b.remove()});
+document.getElementById('jz').onchange=async v=>{pam.u('jazyk',v.target.value);await nacti(v.target.value)}};
+const nacti=async l=>{L=await J('texty/'+l+'.json');kresli()};
+J('jazyky.json').then(async z=>{Z=z;await nacti(await vyber());if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()}).catch(()=>{document.getElementById('app').innerHTML='<p class="w sec">Stránku se nepodařilo načíst. Zkuste ji obnovit. / The page could not be loaded. Please refresh.</p>'});
+}
+</script>
+</body>
+</html>
