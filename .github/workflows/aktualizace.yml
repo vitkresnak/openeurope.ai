@@ -45,4 +45,5 @@ jobs:
       - name: Dat vedet vyhledavacum
         if: steps.ulozit.outputs.zmena == 'ano'
         continue-on-error: true
-        run: curl -sS -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' --data @"$RUNNER_TEMP/indexnow.json" -w '%{http_code}\n'
+        run: |
+          curl -sS -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' --data @"$RUNNER_TEMP/indexnow.json" -w '%{http_code}\n'
