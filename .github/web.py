@@ -46,13 +46,15 @@ def zabezpec(html):
 def stahni(cesta):
     dotaz = urllib.request.Request(f'{ZDROJ}/{cesta}?t={time.time_ns()}',
                                    headers={'User-Agent': 'Mozilla/5.0', 'Cache-Control': 'no-cache'})
-    for pokus in range(4):
+    time.sleep(1)
+    for cekat in (15, 30, 60, 120, 240, 0):  # Wix obcas omezi pocet stahovani, pak staci pockat
         try:
             return urllib.request.urlopen(dotaz, timeout=60).read()
-        except OSError:
-            if pokus == 3:
+        except OSError as chyba:
+            if not cekat or getattr(chyba, 'code', 500) == 404:
                 raise
-            time.sleep(5)
+            print(f'{cesta}: {chyba}, zkusim to znovu za {cekat} s', flush=True)
+            time.sleep(cekat)
 
 
 def uloz(cesta, obsah):
