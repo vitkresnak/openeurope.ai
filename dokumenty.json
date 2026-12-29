@@ -53,10 +53,10 @@
    "id": "norma-18286",
    "cs": "Prováděcí rozhodnutí (EU) 2026/2274: první norma k AI Actu",
    "en": "Implementing Decision (EU) 2026/2274: first AI Act standard",
-   "d": "2026-10-19",
+   "d": "2026-10-14",
    "v": "eu",
    "t": "zakon",
-   "u": "",
+   "u": "https://eur-lex.europa.eu/legal-content/{L}/TXT/PDF/?uri=OJ:L_202602274",
    "z": "https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj",
    "pcs": "Norma EN 18286:2026 o řízení kvality. Kdo ji splní, má za to, že plní i článek 17.",
    "pen": "Standard EN 18286:2026 on quality management, giving a presumption of conformity with Article 17."
@@ -263,10 +263,10 @@
    "d": "2026-12-17",
    "v": "eu",
    "t": "studie",
-   "u": "",
+   "u": "https://ec.europa.eu/newsroom/dae/redirection/document/136793",
    "z": "https://digital-strategy.ec.europa.eu/en/library/eu-ai-scientific-panel-publishes-opinion-ai-rd-automation-and-recursive-self-improvement",
-   "pcs": "",
-   "pen": ""
+   "pcs": "Nezávislí odborníci varují před rizikem, že AI bude sama vyvíjet další AI. Není to postoj Komise.",
+   "pen": "Independent experts warn about the risks of AI developing further AI. It is not the position of the Commission."
   },
   {
    "id": "zprava-manipulace",
@@ -275,10 +275,10 @@
    "d": "2026-12-09",
    "v": "eu",
    "t": "studie",
-   "u": "",
+   "u": "https://ec.europa.eu/newsroom/dae/redirection/document/136271",
    "z": "https://digital-strategy.ec.europa.eu/en/library/report-evaluates-manipulation-risks-ai-models",
-   "pcs": "",
-   "pen": ""
+   "pcs": "Deset situací, kdy modely AI mohou lidmi manipulovat, a jak to měřit.",
+   "pen": "Ten scenarios in which AI models may manipulate people, and how to measure it."
   },
   {
    "id": "plan-kyber",
@@ -375,6 +375,93 @@
    "z": "",
    "pcs": "Etické a odpovědné používání AI na úřadech.",
    "pen": "Ethical and responsible use of AI in public offices. In Czech."
+  },
+  {
+   "id": "navrh-sablona-fria",
+   "cs": "Návrh šablony: posouzení dopadu na základní práva",
+   "en": "Draft template: fundamental rights impact assessment",
+   "d": "2026-11-16",
+   "v": "eu",
+   "t": "navrh",
+   "u": "https://ec.europa.eu/newsroom/dae/redirection/document/135051",
+   "z": "https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act",
+   "pcs": "Dotazník k článku 27 pro některé uživatele vysoce rizikové AI. Zatím návrh, připomínky do 15. 1. 2027.",
+   "pen": "Article 27 questionnaire for certain deployers of high-risk AI. Still a draft, open for feedback until 15 January 2027."
+  },
+  {
+   "id": "navrh-incidenty",
+   "cs": "Návrh pokynů k hlášení vážných incidentů",
+   "en": "Draft guidance on reporting serious incidents",
+   "d": "2025-09-26",
+   "v": "eu",
+   "t": "navrh",
+   "u": "https://ec.europa.eu/newsroom/dae/redirection/document/119624",
+   "z": "https://digital-strategy.ec.europa.eu/en/consultations/ai-act-commission-issues-draft-guidance-and-reporting-template-serious-ai-incidents-and-seeks",
+   "pcs": "Návrh výkladu článku 73: co je vážný incident u vysoce rizikové AI a jak ho hlásit.",
+   "pen": "Draft reading of Article 73: what counts as a serious incident with high-risk AI and how to report it."
+  },
+  {
+   "id": "formular-incident-vysoke-riziko",
+   "cs": "Formulář: hlášení vážného incidentu u vysoce rizikové AI (návrh)",
+   "en": "Form: serious incident report for high-risk AI (draft)",
+   "d": "2025-09-26",
+   "v": "eu",
+   "t": "formular",
+   "u": "https://ec.europa.eu/newsroom/dae/redirection/document/119623",
+   "z": "https://digital-strategy.ec.europa.eu/en/consultations/ai-act-commission-issues-draft-guidance-and-reporting-template-serious-ai-incidents-and-seeks",
+   "pcs": "Vzor hlášení úřadu, zveřejněný spolu s návrhem pokynů k článku 73.",
+   "pen": "Model report to the authority, published with the draft Article 73 guidance."
+  },
+  {
+   "id": "formular-incident-gpai",
+   "cs": "Formulář: hlášení vážného incidentu u velkých modelů",
+   "en": "Form: serious incident report for models with systemic risk",
+   "d": "2025-11-04",
+   "v": "eu",
+   "t": "formular",
+   "u": "https://ec.europa.eu/newsroom/dae/redirection/document/121268",
+   "z": "https://digital-strategy.ec.europa.eu/en/library/ai-act-commission-publishes-reporting-template-serious-incidents-involving-general-purpose-ai",
+   "pcs": "Pro výrobce obecných modelů se systémovým rizikem, k článku 55.",
+   "pen": "For providers of general-purpose models with systemic risk, under Article 55."
+  },
+  {
+   "id": "zprava-prezkum-2026",
+   "cs": "Zpráva Komise o přezkumu zákazů a vysoce rizikové AI, COM(2026) 234",
+   "en": "Commission report on the review of bans and high-risk AI, COM(2026) 234",
+   "d": "2026-05-20",
+   "v": "eu",
+   "t": "studie",
+   "u": {
+    "cs": "https://data.consilium.europa.eu/doc/document/ST-9543-2026-INIT/cs/pdf",
+    "en": "https://data.consilium.europa.eu/doc/document/ST-9543-2026-INIT/en/pdf"
+   },
+   "z": "https://digital-strategy.ec.europa.eu/en/library/report-review-prohibitions-and-high-risk-ai",
+   "pcs": "Pravidelné posouzení, zda měnit seznam zákazů v článku 5 a seznam v příloze III.",
+   "pen": "Regular check on whether to change the bans in Article 5 and the list in Annex III."
+  },
+  {
+   "id": "zdravotnicke-prostredky",
+   "cs": "AI Act a zdravotnické prostředky: otázky a odpovědi (MDCG 2025-6)",
+   "en": "AI Act and medical devices: questions and answers (MDCG 2025-6)",
+   "d": "2025-06-19",
+   "v": "eu",
+   "t": "pokyny",
+   "u": "https://health.ec.europa.eu/document/download/b78a17d7-e3cd-4943-851d-e02a2f22bbb4_en?filename=mdcg_2025-6_en.pdf",
+   "z": "https://health.ec.europa.eu/latest-updates/mdcg-2025-6-faq-interplay-between-medical-devices-regulation-vitro-diagnostic-medical-devices-2025-06-19_en",
+   "pcs": "Jak se AI Act doplňuje s pravidly pro zdravotnické prostředky. Vyšlo před novelou Omnibus, termíny ověřte v úplném znění.",
+   "pen": "How the AI Act fits with medical device rules. Issued before the Omnibus, so check dates in the consolidated text."
+  },
+  {
+   "id": "mpo-oznacovani-obsahu",
+   "cs": "MPO: kdy označit obsah z AI, otázky a odpovědi",
+   "en": "Czech ministry: when to label AI content, questions and answers",
+   "d": "2026-11-23",
+   "v": "cz",
+   "t": "pokyny",
+   "u": "https://ris3.gov.cz/sites/default/files/2026-11/261112_Transparentnost-AI-obsahu-podle-cl--50-AI-Aktu_Otazky-x-Odpovedi.pdf",
+   "z": "https://ris3.gov.cz/aktuality/kdy-oznacit-obsah-vytvoreny-pomoci-ai-mpo-predstavilo-prakticka-pravidla-podle-ai-aktu",
+   "pcs": "Příklady z praxe k článku 50 z webináře ministerstva průmyslu, ministerstva kultury a ČTÚ.",
+   "pen": "Practical Article 50 examples from a webinar by the industry and culture ministries and the regulator. In Czech."
   }
  ]
 }
