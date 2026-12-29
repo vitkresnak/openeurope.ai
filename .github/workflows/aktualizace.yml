@@ -1,0 +1,86 @@
+name: Aktualizace webu
+# Kazdou pulhodinu stahne nejnovejsi soubory webu z Wixu, ulozi je sem
+# a overi, ze je domena opravdu ukazuje. Kdyz neco nesedi, beh skonci chybou.
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/aktualizace.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: aktualizace
+env:
+  ZDROJ: https://headless-qlujccrbeni-growsign-1408.wix-site-host.com
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stahnout a zkontrolovat soubory
+        run: |
+          python3 - <<'KONEC'
+          import json, os, re, time, urllib.request
+          zdroj = os.environ['ZDROJ']
+          def stahni(cesta):
+              adresa = f'{zdroj}/{cesta}?t={int(time.time())}'
+              dotaz = urllib.request.Request(adresa, headers={'User-Agent': 'Mozilla/5.0', 'Cache-Control': 'no-cache'})
+              return urllib.request.urlopen(dotaz, timeout=60).read()
+          surovy = stahni('soubory.json')
+          seznam = json.loads(surovy)
+          assert 'index.html' in seznam and len(seznam) < 200
+          nove = {'soubory.json': surovy}
+          for cesta in seznam:
+              assert re.fullmatch(r'[a-z0-9][a-z0-9/_-]*\.(html|json|svg|css|js|txt|xml)', cesta), cesta
+              obsah = stahni(cesta)
+              if cesta.endswith('.json'):
+                  json.loads(obsah)
+              if cesta.endswith('.html'):
+                  text = obsah.decode('utf-8')
+                  text = re.sub(r'<script id="wix-site-script".*?</script>\s*', '', text, flags=re.S)
+                  assert text.lstrip().lower().startswith('<!doctype html') and '</html>' in text and len(text) > 5000, cesta
+                  obsah = text.encode('utf-8')
+              nove[cesta] = obsah
+          for cesta, obsah in nove.items():
+              if os.path.dirname(cesta):
+                  os.makedirs(os.path.dirname(cesta), exist_ok=True)
+              open(cesta, 'wb').write(obsah)
+          print('Stazeno:', ', '.join(nove))
+          KONEC
+          touch .nojekyll
+      - name: Ulozit zmeny
+        id: ulozit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Zadna zmena."
+          else
+            git commit -m "Aktualizace webu $(date -u +'%Y-%m-%d %H:%M')"
+            git push
+            echo "zmena=ano" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Vystavit web
+        if: steps.ulozit.outputs.zmena == 'ano'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+      - name: Overit zivou domenu
+        run: |
+          domena=$(cat CNAME)
+          if ! getent ahostsv4 "$domena" | grep -q '^185\.199\.'; then echo "::notice::Domena $domena jeste nemiri na GitHub, kontrolu preskakuji."; exit 0; fi
+          for pokus in $(seq 1 24); do
+            vse=ano
+            for soubor in $(python3 -c "import json;print(*json.load(open('soubory.json')))"); do
+              curl -fsSL "https://$domena/$soubor?t=$(date +%s)" -o /tmp/zive || { vse=ne; break; }
+              cmp -s /tmp/zive "$soubor" || { vse=ne; echo "Jeste neodpovida: $soubor"; break; }
+            done
+            [ "$vse" = ano ] && { echo "Ziva domena $domena ukazuje aktualni verzi."; exit 0; }
+            sleep 30
+          done
+          echo "::error::Ziva domena $domena neukazuje aktualni verzi."
+          exit 1
