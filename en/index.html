@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-r="en" data-s="1"><head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VPvdBB+a+gKQo/WXS7mih5Zx/eSTn8SUJa1bM5f3EZc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://static.wixstatic.com https://i.ytimg.com; connect-src 'self' https://www.wixapis.com https://api.country.is; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YhT9TH2QpTBKE4FvLInZ55PAnSrAbIdVG5yu65ASJDY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://static.wixstatic.com https://i.ytimg.com; connect-src 'self' https://www.wixapis.com https://api.country.is https://headless-qlujccrbeni-growsign-1408.wix-site-host.com; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The AI Act for businesses | openeurope.ai</title>
 <meta name="description" content="What already applies under the EU AI Act, what is still to come and what your company should do first. In plain language, with dates and sources.">
@@ -117,6 +117,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer p{max-width:6
 // Novy jazyk: pridejte texty/XX.json, kod XX do "hotove" v jazyky.json a cestu do soubory.json.
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pam={c:k=>{try{return localStorage.getItem(k)}catch(_){return null}},u:(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}}};
+// Denní data bere stránka rovnou z Wixu; když to nejde nebo je v nich něco podezřelého, použije kopii uloženou u webu.
+const CISTE=d=>typeof d==='string'?!(/<\s*(script|iframe|object|embed|svg|img|link|meta)|\bon[a-z]+\s*=\s*["']/i.test(d)||/^[\s\x00-\x20]*(javascript|data|vbscript|file|blob)\s*:/i.test(d)):!d||typeof d!=='object'||Object.values(d).every(CISTE);
+const ZWIXU=f=>fetch('https://headless-qlujccrbeni-growsign-1408.wix-site-host.com/'+f+'?t='+Math.floor(Date.now()/3e5),{signal:AbortSignal.timeout(4000)}).then(r=>{if(!r.ok)throw Error(f);return r.json()}).then(d=>{if(!CISTE(d))throw Error(f);return d});
 const J=f=>fetch((HT.s?'/':'')+f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(f);return r.json()});
 let Z,L,DOK={d:[]},S;
 const HT=document.documentElement.dataset,PQ=new URLSearchParams(location.search).get('predkresli');
@@ -179,7 +182,7 @@ document.getElementById('jz').onchange=jz};
 const jz=async v=>{const l=v.target.value;pam.u('jazyk',l);if(HT.s&&KDE[l]){location.href=url(l,S);return}await nacti(l)};
 addEventListener('hashchange',()=>{if(!HT.s&&L&&stranka()!==S){kresli();const k=document.getElementById(location.hash.slice(1));k&&!S?k.scrollIntoView():scrollTo(0,0)}});
 const nacti=async l=>{L=await J('texty/'+l+'.json');kresli()};
-Promise.all([J('jazyky.json'),J('dokumenty.json')]).then(async([z,d])=>{Z=z;DOK=d;await nacti(await vyber());if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()}).catch(()=>{document.getElementById('app').innerHTML='<p class="w sec">Stránku se nepodařilo načíst. Zkuste ji obnovit. / The page could not be loaded. Please refresh.</p>'});
+Promise.all([J('jazyky.json'),(/(^|\.)openeurope\.ai$/.test(location.hostname)?ZWIXU('dokumenty.json').catch(()=>J('dokumenty.json')):J('dokumenty.json'))]).then(async([z,d])=>{Z=z;DOK=d;await nacti(await vyber());if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()}).catch(()=>{document.getElementById('app').innerHTML='<p class="w sec">Stránku se nepodařilo načíst. Zkuste ji obnovit. / The page could not be loaded. Please refresh.</p>'});
 }
 </script>
 
