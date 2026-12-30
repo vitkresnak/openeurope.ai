@@ -1,5 +1,5 @@
 {
- "kontrola": "2026-12-29",
+ "kontrola": "2026-12-30",
  "d": [
   {
    "id": "ai-act",
@@ -462,6 +462,54 @@
    "z": "https://ris3.gov.cz/aktuality/kdy-oznacit-obsah-vytvoreny-pomoci-ai-mpo-predstavilo-prakticka-pravidla-podle-ai-aktu",
    "pcs": "Příklady z praxe k článku 50 z webináře ministerstva průmyslu, ministerstva kultury a ČTÚ.",
    "pen": "Practical Article 50 examples from a webinar by the industry and culture ministries and the regulator. In Czech."
+  },
+  {
+   "id": "vedecky-panel-narizeni",
+   "cs": "Prováděcí nařízení (EU) 2025/454 o vědeckém panelu",
+   "en": "Implementing Regulation (EU) 2025/454 on the scientific panel",
+   "d": "2025-03-10",
+   "v": "eu",
+   "t": "zakon",
+   "u": "https://eur-lex.europa.eu/legal-content/{L}/TXT/PDF/?uri=CELEX:32025R0454",
+   "z": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AL_202500454",
+   "pcs": "Zřizuje skupinu nezávislých odborníků, kteří pomáhají úřadům s dohledem nad AI.",
+   "pen": "Sets up the group of independent experts who support the authorities in supervising AI."
+  },
+  {
+   "id": "pokyny-pruhlednost-vestnik",
+   "cs": "Pokyny k článku 50 v Úředním věstníku, C/2026/6005",
+   "en": "Article 50 guidelines in the Official Journal, C/2026/6005",
+   "d": "2026-11-12",
+   "v": "eu",
+   "t": "pokyny",
+   "u": "",
+   "z": "https://eur-lex.europa.eu/eli/C/2026/6005",
+   "pcs": "Pokyny Komise k průhlednosti, jak vyšly v Úředním věstníku, vhodné k citování.",
+   "pen": "The Commission transparency guidelines as published in the Official Journal, useful for citing."
+  },
+  {
+   "id": "stanovisko-edpb-omnibus",
+   "cs": "Společné stanovisko EDPB a EDPS 1/2026 k návrhu novely Omnibus",
+   "en": "EDPB-EDPS Joint Opinion 1/2026 on the AI Omnibus proposal",
+   "d": "2026-01",
+   "v": "eu",
+   "t": "studie",
+   "u": "https://www.edpb.europa.eu/system/files/2026-01/edpb_edps_jointopinion_202601_proposal_ai-omnibus_en.pdf",
+   "z": "",
+   "pcs": "Pohled evropských úřadů pro ochranu osobních údajů na návrh novely. Platí až konečné nařízení 2026/1744.",
+   "pen": "The view of the EU data protection authorities on the proposal. The final law is Regulation 2026/1744."
+  },
+  {
+   "id": "mpo-novela",
+   "cs": "MPO: co mění novela AI Actu a nové pokyny",
+   "en": "Czech ministry: what the AI Omnibus and new guidelines change",
+   "d": "2026-07-29",
+   "v": "cz",
+   "t": "prehled",
+   "u": "",
+   "z": "https://mpo.gov.cz/cz/rozcestnik/pro-media/tiskove-zpravy/novela-ai-aktu-a-nove-pokyny-upresnuji-pravidla-pro-vyuzivani-umele-inteligence--294150/",
+   "pcs": "České shrnutí nových termínů a pravidel průhlednosti od ministerstva průmyslu a obchodu.",
+   "pen": "A summary of the new dates and transparency rules by the Ministry of Industry and Trade. In Czech."
   }
  ]
 }
